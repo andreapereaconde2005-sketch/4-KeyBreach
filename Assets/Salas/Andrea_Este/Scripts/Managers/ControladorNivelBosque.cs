@@ -7,11 +7,11 @@ public class ControladorNivelBosque : MonoBehaviour
     [Header("Progreso de Piedras Mágicas")]
     public int piedrasConseguidas = 0;
     public int piedrasTotales = 3;
-    public GameObject llavePicoMontana; // Arrastra aquí la Llave Este (empieza desactivada)
+    public GameObject llavePicoMontana; // Llave Este (empieza desactivada)
 
     [Header("Referencias de Canvas / UI")]
     public TMP_Text textoPiedrasHUD;
-    public TMP_Text textoAviso; // Usa el mismo estilo de textoAviso que en GateCollisionControler
+    public TMP_Text textoAviso; 
     public GameObject panelInicialMision;
 
     private LevelController levelController;
