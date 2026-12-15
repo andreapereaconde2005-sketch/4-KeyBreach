@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlantaVenenosa : MonoBehaviour
 {
-    public int puntosNecesarios = 15; // Pon 15 para la Piedra 2 y 30 para la Piedra 3 (o los puntos de tus recompensas)
+    public int puntosNecesarios = 15; // Poner 15 para la Piedra 2 y 30 para la Piedra 3 
     public ControladorNivelBosque gestorNivel;
 
     void OnTriggerEnter(Collider other)

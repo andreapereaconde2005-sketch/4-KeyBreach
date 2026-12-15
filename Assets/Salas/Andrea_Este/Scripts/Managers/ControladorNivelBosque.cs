@@ -75,7 +75,7 @@ public class ControladorNivelBosque : MonoBehaviour
 
     public void MatarJugador()
     {
-        // Usa tu método oficial de LevelController para recargar el nivel con retraso
+        // Usa el método oficial de LevelController para recargar el nivel con retraso
         if (levelController != null)
         {
             levelController.TriggerReloadLevel();
