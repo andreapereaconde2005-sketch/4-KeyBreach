@@ -85,6 +85,10 @@ namespace StarterAssets
         private bool _hasLookAtPos;                          // evita apuntar a (0,0,0) antes del primer raycast
         private bool _isAttack;                              // disparo pendiente
 
+        public float _timeBetweenFire;
+        public float _timeLastFire;
+        [SerializeField] [Range(0f,5f)] public float speed;
+
         // cinemachine
         private float _cinemachineTargetYaw;
         private float _cinemachineTargetPitch;
