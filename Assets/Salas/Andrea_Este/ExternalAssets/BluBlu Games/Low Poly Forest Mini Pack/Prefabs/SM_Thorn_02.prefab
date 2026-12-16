@@ -45,6 +45,7 @@ GameObject:
   - component: {fileID: 5430998105141203317}
   - component: {fileID: 8061199989875347873}
   - component: {fileID: 316032949714424909}
+  - component: {fileID: 7112698595817485383}
   m_Layer: 0
   m_Name: SM_Thorn_02
   m_TagString: venenosa
@@ -62,7 +63,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1984293716183054263}
@@ -161,7 +162,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovLeftRight
   velocidad: 1
-  tiempoCambioDireccion: 1
+  tiempoCambioDireccion: 0.1
+--- !u!114 &7112698595817485383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5791123829546643616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3f12226f61bfee40b08d0e7a0ad2456, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlantaVenenosa
+  puntosNecesarios: 10
+  gestorNivel: {fileID: 0}
 --- !u!1 &7848595127237786626
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,12 +1,13 @@
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
+using StarterAssets;
 
 public class EnemyNavigator : MonoBehaviour
 {
     // VARIABLES
     private NavMeshAgent _navMeshAgent; // Referencia al componente que calcula rutas y esquiva obstaculos.
-    private PlayerInputController _player; // Referencia al script del jugador para saber donde esta en cada momento.
+    private ThirdPersonController _player; // Referencia al script del jugador para saber donde esta en cada momento.
 
     [Header("Configuracion del Proyectil")]
     [SerializeField] private float _fireRate = 2.0f; // Tiempo entre disparos.
@@ -33,7 +34,7 @@ public class EnemyNavigator : MonoBehaviour
     void Start()
     {
         // Busca en toda la escena el unico objeto que tenga el script PlayerInputController y lo guarda.
-        _player = FindAnyObjectByType<PlayerInputController>();
+        _player = FindAnyObjectByType<ThirdPersonController>();
 
         // Comprueba que el jugador existe (no es null) y le ordena al agente caminar hacia su posicion inicial.
         if (_player) _navMeshAgent.SetDestination(_player.transform.position);
