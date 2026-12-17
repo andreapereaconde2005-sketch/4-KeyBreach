@@ -16767,6 +16767,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 472881812398656676, guid: a14e001d91863724ea0fefd6f9daf2a0, type: 3}
     - target: {fileID: 4416926081852918490, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      propertyPath: _lookSensitivity
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416926081852918490, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: _terminalVelocity
       value: -53
       objectReference: {fileID: 0}

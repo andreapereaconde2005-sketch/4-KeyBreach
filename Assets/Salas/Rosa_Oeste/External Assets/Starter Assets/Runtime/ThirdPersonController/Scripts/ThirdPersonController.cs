@@ -93,6 +93,8 @@ namespace StarterAssets
         private float _cinemachineTargetYaw;
         private float _cinemachineTargetPitch;
 
+        [SerializeField] [Range(0.1f, 3f)] private float _lookSensitivity = 0.5f; //Variable para controlar la sesibilidad del raton (lo rapido que se mueve la camara)
+
         // jugador
         private float _speed;
         private float _animationBlend;
@@ -216,8 +218,8 @@ namespace StarterAssets
                 // no multiplicar la entrada del raton por Time.deltaTime
                 float deltaTimeMultiplier = _input.lookFromTouch ? Time.deltaTime : 1.0f;
 
-                _cinemachineTargetYaw += _input.look.x * deltaTimeMultiplier;
-                _cinemachineTargetPitch += _input.look.y * deltaTimeMultiplier;
+                _cinemachineTargetYaw += _input.look.x * deltaTimeMultiplier * _lookSensitivity; //Multiplicamos por lookSensitivity para controlar lo rápido que se mueve la cámara
+                _cinemachineTargetPitch += _input.look.y * deltaTimeMultiplier * _lookSensitivity;
             }
 
             // limitar las rotaciones para acotar los valores a 360 grados
