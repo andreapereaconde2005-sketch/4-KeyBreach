@@ -2,27 +2,29 @@ using UnityEngine;
 
 public class PlantaVenenosa : MonoBehaviour
 {
-    public int puntosNecesarios = 15; // Poner 15 para la Piedra 2 y 30 para la Piedra 3 
+    // Puntos extra que debe ganar el jugador DENTRO del bosque para resistir esta planta
+    public int puntosNecesarios = 15;
     public ControladorNivelBosque gestorNivel;
 
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            // Comprueba los puntos directamente en tu Singleton GameSceneManager
-            if (GameSceneManager.Instance != null && GameSceneManager.Instance.points < puntosNecesarios)
+            if (GameSceneManager.Instance != null && gestorNivel != null)
             {
-                if (gestorNivel != null)
+                // Calculo cuantos puntos nuevos ha ganado el jugador desde que entro en mi nivel
+                int puntosGanadosEnBosque = GameSceneManager.Instance.points - gestorNivel.puntosAlEntrar;
+
+                // Si los puntos necesarios son mayores que los que ha ganado aqui, el veneno lo mata
+                if (puntosNecesarios > puntosGanadosEnBosque)
                 {
-                    gestorNivel.MostrarAdvertencia("¡VENENO MORTAL! Necesitas " + puntosNecesarios + " puntos para resistirlo.");
+                    int faltan = puntosNecesarios - puntosGanadosEnBosque;
+                    gestorNivel.MostrarAdvertencia("¡VENENO MORTAL! Te faltan " + faltan + " puntos en este bosque para resistirlo.");
                     gestorNivel.MatarJugador();
                 }
-            }
-            else
-            {
-                if (gestorNivel != null)
+                else
                 {
-                    gestorNivel.MostrarAdvertencia("Resistencia al veneno activa (" + puntosNecesarios + " pts).");
+                    gestorNivel.MostrarAdvertencia("Resistencia al veneno activa (" + puntosGanadosEnBosque + " / " + puntosNecesarios + " pts del bosque).");
                 }
             }
         }

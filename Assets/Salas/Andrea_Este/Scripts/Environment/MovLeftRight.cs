@@ -11,8 +11,6 @@ public class MovLeftRight : MonoBehaviour
 
     void Start()
     {
-        velocidad = 3f;
-        tiempoCambioDireccion = 2f;
         cronometro = 0f;
         direccion = 1;
     }

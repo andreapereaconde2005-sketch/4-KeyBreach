@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 3912223614801552701}
   - component: {fileID: 1274507629371380215}
   - component: {fileID: 5776704122605976290}
-  - component: {fileID: 8883193531947197323}
-  - component: {fileID: 4303966430334123126}
+  - component: {fileID: 2518563241841479355}
+  - component: {fileID: 3236742030563550282}
   m_Layer: 0
   m_Name: SM_RuneStone_03
   m_TagString: Untagged
@@ -108,35 +108,28 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 5780922510856725344, guid: e97aec8553338894c8ef2c7c553617b9, type: 3}
---- !u!65 &8883193531947197323
-BoxCollider:
+--- !u!114 &2518563241841479355
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 769844642066427938}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.3107746, y: 4.2143927, z: 1.3095162}
-  m_Center: {x: -0.0004592538, y: 0.69521046, z: -0.0020143986}
---- !u!114 &4303966430334123126
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f1d68998da1b4841882ce69fc6bf72b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConstantFloater
+  final_frequency: 0.2
+  amplitude: 0.2
+--- !u!114 &3236742030563550282
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

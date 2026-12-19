@@ -7,11 +7,16 @@ public class ControladorNivelBosque : MonoBehaviour
     [Header("Progreso de Piedras Mágicas")]
     public int piedrasConseguidas = 0;
     public int piedrasTotales = 3;
-    public GameObject llavePicoMontana; // Llave Este (empieza desactivada)
+    public GameObject llavePicoMontana;
+    public bool llaveConseguida = false;
+
+    [Header("Puntos al entrar al nivel")]
+    // Guardo cuantos puntos traia el jugador de Oasis y Fuego al empezar mi nivel
+    public int puntosAlEntrar = 0;
 
     [Header("Referencias de Canvas / UI")]
     public TMP_Text textoPiedrasHUD;
-    public TMP_Text textoAviso; 
+    public TMP_Text textoAviso;
     public GameObject panelInicialMision;
 
     private LevelController levelController;
@@ -19,6 +24,12 @@ public class ControladorNivelBosque : MonoBehaviour
     void Start()
     {
         levelController = FindAnyObjectByType<LevelController>();
+
+        // Guardo los puntos que ya tenia el jugador en el Singleton nada mas entrar al Bosque
+        if (GameSceneManager.Instance != null)
+        {
+            puntosAlEntrar = GameSceneManager.Instance.points;
+        }
 
         if (llavePicoMontana != null) llavePicoMontana.SetActive(false);
         if (textoAviso != null) textoAviso.gameObject.SetActive(false);
@@ -75,7 +86,6 @@ public class ControladorNivelBosque : MonoBehaviour
 
     public void MatarJugador()
     {
-        // Usa el método oficial de LevelController para recargar el nivel con retraso
         if (levelController != null)
         {
             levelController.TriggerReloadLevel();

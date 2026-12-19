@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 5503136428684082672}
   - component: {fileID: 719560741440068941}
   - component: {fileID: 6320293130753117441}
-  - component: {fileID: 779676210706690355}
   m_Layer: 0
   m_Name: Mushrooms01
   m_TagString: Untagged
@@ -31,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.99764264, y: 0.0009632207, z: -0.01428823, w: 0.0671132}
   m_LocalPosition: {x: -50.48, y: -154.58, z: -113.9801}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5539089055556141189}
@@ -130,20 +129,6 @@ CapsuleCollider:
   m_Height: 0.5567085
   m_Direction: 1
   m_Center: {x: -0.022511922, y: 0.18569757, z: 0.05425314}
---- !u!114 &779676210706690355
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1923322000253474188}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f1d68998da1b4841882ce69fc6bf72b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ConstantFloater
-  final_frequency: 1
-  amplitude: 0.22
 --- !u!1 &2826758820589278529
 GameObject:
   m_ObjectHideFlags: 0
