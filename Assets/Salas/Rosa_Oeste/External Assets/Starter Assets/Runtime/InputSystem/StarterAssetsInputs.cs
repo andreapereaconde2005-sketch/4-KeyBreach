@@ -76,6 +76,12 @@ namespace StarterAssets
 		private void SetCursorState(bool newState)
 		{
 			Cursor.lockState = newState ? CursorLockMode.Locked : CursorLockMode.None;
+			Cursor.visible = !newState;
+
+			//SI QUIERO QUE SE VEA EL CURSOR:
+			/*Cursor.lockState = CursorLockMode.None;
+			Cursor.visible = true;*/
+
 		}
 	}
 	
