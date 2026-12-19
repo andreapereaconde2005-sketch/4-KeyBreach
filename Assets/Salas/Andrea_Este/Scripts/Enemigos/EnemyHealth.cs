@@ -2,20 +2,18 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    // Uso SerializeField para editar la vida maxima en el inspector manteniendola privada y segura
     [SerializeField] private float _maxHealth = 3f;
     private float _currentHealth;
     
-    // Referencia opcional a la barra de vida del enemigo y al prefab de la explosion
     [SerializeField] private BarController _healthBar; 
     [SerializeField] private GameObject _explosionVFX;
+    // Puntos que sumo al marcador del jugador cuando me derrota
+    [SerializeField] private int _puntosAlMorir = 15;
 
     void Start()
     {
-        // Inicializo la vida actual al maximo nada mas empezar
         _currentHealth = _maxHealth;
         
-        // Compruebo si tengo una barra de vida asignada para configurarla y evitar errores si esta vacia
         if (_healthBar != null)
         {
             _healthBar._maxValue = _maxHealth;
@@ -25,31 +23,37 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        // Resto el dano recibido a mi vida actual
         _currentHealth -= damage;
-        
-        // Actualizo la interfaz visual de la barra si existe
         if (_healthBar != null) _healthBar.UpdateBar(_currentHealth);
 
-        // Si mi vida llega a cero o menos, ejecuto la logica de muerte
-        if (_currentHealth <= 0)
+        if (0f >= _currentHealth)
         {
             Die();
         }
     }
 
+    // Devuelvo mi porcentaje de vida actual (de 0 a 1) para que EnemyNavigator sepa si debo huir
+    public float GetHealthPercentage()
+    {
+        return _currentHealth / _maxHealth;
+    }
+
+    // Regenero mi vida poco a poco mientras huyo en walk_away y actualizo mi barra visual
+    public void RegenerateHealth(float amount)
+    {
+        _currentHealth = Mathf.Min(_maxHealth, _currentHealth + amount);
+        if (_healthBar != null) _healthBar.UpdateBar(_currentHealth);
+    }
+
     private void Die()
     {
-        // Instancio el prefab de la explosion antes de destruir al enemigo:
-        // - Instantiate: crea una copia del objeto en la escena en tiempo de ejecucion
-        // - _explosionVFX: el prefab del efecto visual que quiero crear (el que)
-        // - transform.position: mis coordenadas exactas al morir (el donde)
-        // - Quaternion.identity: lo crea sin ninguna rotacion, en 0,0,0 (como viene)
         if (_explosionVFX != null)
             Instantiate(_explosionVFX, transform.position, Quaternion.identity);
 
-        // Destruyo el objeto del enemigo de la escena
+        // Sumo los puntos en el ScoreBoardManager si existe en la escena
+        ScoreBoardManager scoreManager = FindAnyObjectByType<ScoreBoardManager>();
+        if (scoreManager != null) scoreManager.IncreaseScore(_puntosAlMorir);
+
         Destroy(gameObject);
     }
-
 }
