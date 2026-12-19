@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using Unity.Cinemachine; //Para cambiar camara cuando apuntamos
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -84,15 +85,17 @@ namespace StarterAssets
         private Vector3 _lookAtPos;                          // punto 3D hacia donde apunta el jugador
         private bool _hasLookAtPos;                          // evita apuntar a (0,0,0) antes del primer raycast
         private bool _isAttack;                              // disparo pendiente
-        private bool _isAiming;                              // Variable para saber si está apuntando (pulsando botón derecho del ratón)
+        private bool _isAiming;                              // Variable para saber si esta apuntando (pulsando botón derecho del ratón)
 
-        public float _timeBetweenFire;
-        public float _timeLastFire;
-        [SerializeField] [Range(0f,5f)] public float speed;
+        public float _timeBetweenFire;                       //Tiempo entre disparos (cadencia de fuego)
+        private float _timeLastFire;                         //Instante en el que se disparo la ultima bala (privado porque el jugador no debe de poder modificarlo)
 
         // cinemachine
         private float _cinemachineTargetYaw;
         private float _cinemachineTargetPitch;
+        //Dos camaras, una para cuando camina normal y otra para cuando apunta
+        [SerializeField] private CinemachineCamera normalCamera;
+        [SerializeField] private CinemachineCamera aimCamera;
 
         [SerializeField] [Range(0.1f, 3f)] private float _lookSensitivity = 0.5f; //Variable para controlar la sesibilidad del raton (lo rapido que se mueve la camara)
 
@@ -114,6 +117,8 @@ namespace StarterAssets
         private int _animIDJump;
         private int _animIDFreeFall;
         private int _animIDMotionSpeed;
+        private int _animIDAiming; //Para que el jugador haga la animacion de apuntar
+        [SerializeField] private float _aimYawOffset = 200f; //Controlar rotacion del cuerpo al hacer la animacion
 
 #if ENABLE_INPUT_SYSTEM
         private PlayerInput _playerInput;
@@ -187,10 +192,11 @@ namespace StarterAssets
                 AimRotation();
             }
 
-            //Disparamos al objetivo
-            if (_isAttack)
+            //Disparamos al objetivo (la cadencia de disparo dependera de lo que indiquemos en Unity)
+            if (_isAttack && (Time.time - _timeLastFire) >= _timeBetweenFire)
             {
                 Fire();
+                _timeLastFire = Time.time; //Actualizamos valor de ultimo disparo
             }
 
             //NOTA: es importante mantener el orden en el metodo Update(): primero apuntar y luego disparar
@@ -209,6 +215,7 @@ namespace StarterAssets
             _animIDJump = Animator.StringToHash("Jump");
             _animIDFreeFall = Animator.StringToHash("FreeFall");
             _animIDMotionSpeed = Animator.StringToHash("MotionSpeed");
+            _animIDAiming = Animator.StringToHash("Aiming"); //Para animacion de apuntar
         }
 
         private void GroundedCheck()
@@ -294,10 +301,20 @@ namespace StarterAssets
                 _targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg +
                                 _mainCamera.transform.eulerAngles.y;
 
-                float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity,
+                /*float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity,
                     RotationSmoothTime);
 
-                transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
+                transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);*/ //SUSTITUIDO POR LO DE ABAJO
+                
+                //Solo giramos el cuerpo hacia donde andamos si NO estamos apuntando 
+                //(Al apuntar, el giro lo controla AinRotarion)
+                if(!_isAiming)
+                {
+                    float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity,
+                    RotationSmoothTime);
+
+                    transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
+                }
             }
 
             Vector3 targetDirection = Quaternion.Euler(0.0f, _targetRotation, 0.0f) * Vector3.forward;
@@ -389,6 +406,23 @@ namespace StarterAssets
         public void OnAim(InputValue value)
         {
             _isAiming = value.isPressed; //Si se ha pulsado click derecho del ratón (apuntar), la variabe de apuntado se pone a true
+
+            //Si se apunta, cambiamos prioridad de camara de apuntado
+            if(_isAiming)
+            {
+                aimCamera.Priority = 15;
+            }
+            else
+            {
+                aimCamera.Priority = 5;
+            }
+
+            //Avisamos al animador de si estamos apuntando
+            if(_hasAnimator)
+            {
+                _animator.SetBool(_animIDAiming, _isAiming);
+            }
+        
         }
 
         // accion Attack en el Input Actions del PlayerInput
@@ -493,7 +527,8 @@ namespace StarterAssets
 
             if (directionToTarget.sqrMagnitude > 0.001f)
             {
-                Quaternion targetRotation = Quaternion.LookRotation(directionToTarget);
+                //Quaternion targetRotation = Quaternion.LookRotation(directionToTarget);
+                Quaternion targetRotation = Quaternion.LookRotation(directionToTarget) * Quaternion.Euler(0f, _aimYawOffset, 0f); 
 
                 transform.rotation = Quaternion.Slerp(
                     transform.rotation,

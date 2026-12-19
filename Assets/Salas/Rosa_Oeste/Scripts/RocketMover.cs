@@ -7,7 +7,7 @@ public class RocketMover : MonoBehaviour
     public float _speed;
     public bool isPlayerProjectile; //Variable para saber si el proyectil es del jugador o no
 
-    [SerializeField] float _damage = 10f; //Variable que indica el daño que infringen los proyectiles
+    [SerializeField] float _damage = 100f; //Variable que indica el daño que infringen los proyectiles
 
     void Awake()
     {
@@ -26,8 +26,10 @@ public class RocketMover : MonoBehaviour
         
     }
 
-    /*void OnTriggerEnter(Collider other)
+    void OnTriggerEnter(Collider other)
     {
+        Debug.Log("Proyectil ha tocado: " + other.name);
+
         // Logica si el disparo es mio (del jugador)
         if (isPlayerProjectile) 
         { 
@@ -73,5 +75,5 @@ public class RocketMover : MonoBehaviour
             // Destruyo el proyectil enemigo tras el impacto
             Destroy(gameObject); 
         }      
-    }*/
+    }
 }
