@@ -9,13 +9,31 @@ public class SimplePuzzle : MonoBehaviour
 
     public void HitTarget(GameObject hit)
     {
+        if (targets == null || targets.Length == 0)
+        {
+            Debug.LogWarning("SimplePuzzle: array targets vacío.");
+            return;
+        }
+
         if (step >= targets.Length) return;
+
+        Debug.Log($"SimplePuzzle: hit='{hit.name}' | esperado='{targets[step].name}' | step={step}");
 
         if (hit == targets[step])
         {
             step++;
             if (step == targets.Length)
-                keyObject.SetActive(true);
+            {
+                if (keyObject != null)
+                {
+                    keyObject.SetActive(true);
+                    Debug.Log("SimplePuzzle: llave activada.");
+                }
+                else
+                {
+                    Debug.LogError("SimplePuzzle: falta asignar keyObject.");
+                }
+            }
         }
         else
         {

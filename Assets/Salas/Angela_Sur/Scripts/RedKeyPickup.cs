@@ -2,20 +2,18 @@ using UnityEngine;
 
 public class RedKeyPickup : MonoBehaviour
 {
-    [SerializeField] GateCollisionController gateController;
-
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
 
-        GateCollisionController gate = gateController != null
-            ? gateController
-            : FindAnyObjectByType<GateCollisionController>();
-
-        if (gate != null)
+        if (GameSceneManager.Instance != null)
         {
-            gate.CollectRedKey();
+            GameSceneManager.Instance.CollectRedKey();
             Destroy(gameObject);
+        }
+        else
+        {
+            Debug.LogError("Falta GameSceneManager en la escena");
         }
     }
 }

@@ -2,27 +2,20 @@ using UnityEngine;
 
 public class GateCollisionController : MonoBehaviour
 {
-    bool hasRedKey = false;
-
-    public void CollectRedKey()
+    private void OnTriggerEnter(Collider other)
     {
-        hasRedKey = true;
-    }
+        if (!other.CompareTag("Player")) return;
 
-    /*private void OnTriggerEnter(Collider other)
-    {
-        if (!other.CompareTag("Player") || !hasRedKey) return;
-
-        PlayerCollisionManager playerCollisionManager = FindAnyObjectByType<PlayerCollisionManager>();
-        if (playerCollisionManager != null)
+        if (GameSceneManager.Instance == null || !GameSceneManager.Instance.hasRedKey)
         {
-            ScoreBoardManager scoreBoardManager = FindAnyObjectByType<ScoreBoardManager>();
-            if (scoreBoardManager != null)
-            {
-                scoreBoardManager.SaveScore();
-            }
-
-            playerCollisionManager.LoadNextLevel();
+            return;
         }
-    }*/
+
+        LevelController levelController = FindAnyObjectByType<LevelController>();
+        if (levelController != null)
+        {
+            GameSceneManager.Instance.ResetRedKey();
+            levelController.LoadNextLevel();
+        }
+    }
 }

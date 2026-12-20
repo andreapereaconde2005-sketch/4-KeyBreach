@@ -6,6 +6,7 @@ public class RocketEnemy : MonoBehaviour
 
     [SerializeField] float _speed = 20f;
     [SerializeField] float _lifeTime = 5f;
+    [SerializeField] float _damage = 1f;
 
     void Awake()
     {
@@ -14,8 +15,6 @@ public class RocketEnemy : MonoBehaviour
 
     void Start()
     {
-        Debug.Log("EL SCRIPT ROCKET ENEMY ESTÁ FUNCIONANDO");
-
         if (_rigidbody != null && _rigidbody.linearVelocity.sqrMagnitude < 0.01f)
         {
             _rigidbody.linearVelocity = transform.forward * _speed;
@@ -33,6 +32,21 @@ public class RocketEnemy : MonoBehaviour
 
         if (esJugador)
         {
+            PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+            if (playerHealth == null)
+            {
+                playerHealth = other.GetComponentInParent<PlayerHealth>();
+            }
+
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage(_damage);
+            }
+            else
+            {
+                Debug.LogWarning("RocketEnemy golpeó al jugador, pero no encontró el script PlayerHealth.");
+            }
+
             Destroy(gameObject);
             return;
         }
