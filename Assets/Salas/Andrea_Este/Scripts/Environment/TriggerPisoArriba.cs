@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class TriggerPisoArriba : MonoBehaviour
 {
-    public PortalEmboscada portalArriba; // Arrastra aquí el objeto del portal
+    public PortalEmboscada portalArriba; // Puertaenemigos
 
     private void OnTriggerEnter(Collider other)
     {

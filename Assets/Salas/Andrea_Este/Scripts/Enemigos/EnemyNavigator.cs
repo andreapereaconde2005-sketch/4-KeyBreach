@@ -183,13 +183,16 @@ public class EnemyNavigator : MonoBehaviour
         {
             yield return new WaitForSeconds(_fireRate);
             
-            // Solo disparo si estoy interactuando o persiguiendo al jugador y no estoy huyendo ni quieto en idle
             float distancia = Vector3.Distance(transform.position, _player.transform.position);
+            // Solo dispara si esta en rango de deteccion y no esta huyendo
             if (!_isFleeing && distancia <= _umbralDeteccion && _rocketPrefab != null && _rocketSpawnPoint != null)
             {
-                RocketMover newProjectile = Instantiate(_rocketPrefab, _rocketSpawnPoint.position, this.transform.rotation).GetComponent<RocketMover>();
-                newProjectile.transform.LookAt(new Vector3(_player.transform.position.x, this.transform.position.y, _player.transform.position.z));
+                GameObject proyectilObj = Instantiate(_rocketPrefab, _rocketSpawnPoint.position, Quaternion.identity);
+                // Apunta directo al centro del cuerpo del jugador (1 metro por encima de sus pies)
+                Vector3 objetivoPecho = _player.transform.position + Vector3.up * 1.0f;
+                proyectilObj.transform.LookAt(objetivoPecho);
             }
         }
     }
+
 }

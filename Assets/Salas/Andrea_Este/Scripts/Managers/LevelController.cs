@@ -10,7 +10,7 @@ public class LevelController : MonoBehaviour
     void Start()
     {
         isReload=false;
-        reloadLapseTime = 2.5f; // Subo de 0.5f a 2.5 segundos para que se lea bien el aviso de muerte
+        reloadLapseTime = 0.2f; //así se reinicia la partida rápido
     }
     void Update()
     {
