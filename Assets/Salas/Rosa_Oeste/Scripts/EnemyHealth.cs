@@ -28,10 +28,10 @@ public class EnemyHealth : MonoBehaviour
         {
             LevelObjectivesController objectives = FindAnyObjectByType<LevelObjectivesController>(); //Buscamos un controlador de onjetivos
 
-            if(objectives != null) //Si lo hemos encontrado
+            /*if(objectives != null) //Si lo hemos encontrado
             {
                 objectives.EnemyKilled(); //Avisamos al controlador de que hemos eliminado un enemigo
-            }
+            }*/
 
             Destroy(gameObject);
         }

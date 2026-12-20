@@ -4,24 +4,30 @@ public class ObjectiveObjectHealth : MonoBehaviour
 {
     [SerializeField] float _health = 100f; //Vida del objeto
 
+    //Objetos soltados al destruir 
+    [SerializeField] GameObject _dropPrefab; //Coco, llave... se añade el prefab directamente en Unity
+    [SerializeField] Vector3 _dropOffset = new Vector3(0f, 1f, 0f); //Dónde aparece el objeto dropeado respecto al destruido
+
+    private bool _isDead = false; //Para que suelte el objeto al destruirse, no uno con cada disparo.
+
     //MÉTODO QUE QUITA VIDA AL OBJETO 
     public void TakeDamage(float damage)
     {
-        Debug.Log("El objeto ha recibido daño");
-
+        if (_isDead) return;
+        
         _health -= damage;
-
-         Debug.Log("Vida restante: " + _health);
+        Debug.Log(name + "El objeto ha recibido daño. Vida restante " + _health);
 
         if (_health <= 0)
         {
-            //LevelObjectivesController objectives = FindAnyObjectByType<LevelObjectivesController>();
+            _isDead = true;
 
-            //if (objectives != null)
-            //{
-                //objectives.ObjectDestroyed(); //Cuando la vida del objeto llega a 0, avisamos de que lo hemos destruido
-            //}
-            Debug.Log("¡Objeto destruido!");
+            if(_dropPrefab != null)
+            {
+                Instantiate(_dropPrefab, transform.position + _dropOffset, Quaternion.identity);
+            }
+
+            Debug.Log("¡" + name + " destruido!");
             Destroy(gameObject);
         }
     }
