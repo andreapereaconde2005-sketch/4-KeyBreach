@@ -32,24 +32,25 @@ public class RocketMover : MonoBehaviour
         // Logica si el disparo es mio (del jugador)
         if (isPlayerProjectile) 
         { 
-            // Ignoro la colision si choco conmigo mismo o contra otro trigger (como otros proyectiles)
+            // Ignoro la colision si choco conmigo mismo o contra otro trigger
             if (other.CompareTag("Player") || other.isTrigger) return; 
 
-            // Si impacto contra un enemigo, busco su script de salud y le resto vida
-            if (other.CompareTag("Enemy")) 
+            // Busco EnemyHealth tanto en el objeto tocado como en su padre (EnemigoArana)
+            EnemyHealth enemyHealth = other.GetComponentInParent<EnemyHealth>();
+            if (enemyHealth != null) 
             { 
-                EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>(); 
-                if (enemyHealth != null) enemyHealth.TakeDamage(_damage); 
+                enemyHealth.TakeDamage(_damage); 
             } 
 
-            // Destruyo el cohete al chocar contra el enemigo o contra cualquier pared del escenario
+            // Destruyo el proyectil al chocar contra el enemigo o cualquier pared
             Destroy(gameObject); 
-        } 
+        }
+
         // Logica si el disparo lo hizo un enemigo
         else 
         { 
             // Ignoro la colision si choca contra otro enemigo o contra un trigger
-            if (other.CompareTag("Enemy") || other.isTrigger) return; 
+            if (other.CompareTag("Enemy") || other.isTrigger) return;
 
             // Si me da a mi (el jugador), busco mi script de vida y me aplico el dano
             if (other.CompareTag("Player")) 

@@ -86,24 +86,11 @@ public class ControladorNivelBosque : MonoBehaviour
 
     public void MatarJugador()
     {
-        // Congelo el movimiento del jugador para que no siga andando mientras lee el aviso
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player != null)
-        {
-            CharacterController cc = player.GetComponent<CharacterController>();
-            if (cc != null) cc.enabled = false;
-        }
-
-        // Espero 2 segundos para que se lea el cartel de veneno antes de llamar al LevelController
-        Invoke(nameof(ReiniciarTrasVeneno), 2f);
-    }
-
-    private void ReiniciarTrasVeneno()
-    {
         if (levelController != null)
         {
             levelController.TriggerReloadLevel();
         }
     }
+
 
 }

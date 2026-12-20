@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using Unity.Cinemachine; //Para cambiar camara cuando apuntamos
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -84,10 +85,19 @@ namespace StarterAssets
         private Vector3 _lookAtPos;                          // punto 3D hacia donde apunta el jugador
         private bool _hasLookAtPos;                          // evita apuntar a (0,0,0) antes del primer raycast
         private bool _isAttack;                              // disparo pendiente
+        private bool _isAiming;                              // Variable para saber si esta apuntando (pulsando botón derecho del ratón)
+
+        public float _timeBetweenFire;                       //Tiempo entre disparos (cadencia de fuego)
+        private float _timeLastFire;                         //Instante en el que se disparo la ultima bala (privado porque el jugador no debe de poder modificarlo)
 
         // cinemachine
         private float _cinemachineTargetYaw;
         private float _cinemachineTargetPitch;
+        //Dos camaras, una para cuando camina normal y otra para cuando apunta
+        [SerializeField] private CinemachineCamera normalCamera;
+        [SerializeField] private CinemachineCamera aimCamera;
+
+        [SerializeField] [Range(0.1f, 3f)] private float _lookSensitivity = 0.5f; //Variable para controlar la sesibilidad del raton (lo rapido que se mueve la camara)
 
         // jugador
         private float _speed;
@@ -107,6 +117,8 @@ namespace StarterAssets
         private int _animIDJump;
         private int _animIDFreeFall;
         private int _animIDMotionSpeed;
+        private int _animIDAiming; //Para que el jugador haga la animacion de apuntar
+        [SerializeField] private float _aimYawOffset = 200f; //Controlar rotacion del cuerpo al hacer la animacion
 
 #if ENABLE_INPUT_SYSTEM
         private PlayerInput _playerInput;
@@ -167,12 +179,28 @@ namespace StarterAssets
 
             JumpAndGravity();
             GroundedCheck();
-            Move();
 
-            if (_isAttack)
+            //Actualizar el punto al que apunta el centro de la camara
+            UpdateMousePosInWorld();
+
+            //Movimiento normal
+            Move();
+           
+           //Apuntamos al objetivo
+            if(_isAiming)
+            {
+                AimRotation();
+            }
+
+            //Disparamos al objetivo (la cadencia de disparo dependera de lo que indiquemos en Unity)
+            if (_isAttack && (Time.time - _timeLastFire) >= _timeBetweenFire)
             {
                 Fire();
+                _timeLastFire = Time.time; //Actualizamos valor de ultimo disparo
             }
+
+            //NOTA: es importante mantener el orden en el metodo Update(): primero apuntar y luego disparar
+            
         }
 
         private void LateUpdate()
@@ -187,6 +215,7 @@ namespace StarterAssets
             _animIDJump = Animator.StringToHash("Jump");
             _animIDFreeFall = Animator.StringToHash("FreeFall");
             _animIDMotionSpeed = Animator.StringToHash("MotionSpeed");
+            _animIDAiming = Animator.StringToHash("Aiming"); //Para animacion de apuntar
         }
 
         private void GroundedCheck()
@@ -212,8 +241,8 @@ namespace StarterAssets
                 // no multiplicar la entrada del raton por Time.deltaTime
                 float deltaTimeMultiplier = _input.lookFromTouch ? Time.deltaTime : 1.0f;
 
-                _cinemachineTargetYaw += _input.look.x * deltaTimeMultiplier;
-                _cinemachineTargetPitch += _input.look.y * deltaTimeMultiplier;
+                _cinemachineTargetYaw += _input.look.x * deltaTimeMultiplier * _lookSensitivity; //Multiplicamos por lookSensitivity para controlar lo rápido que se mueve la cámara
+                _cinemachineTargetPitch += _input.look.y * deltaTimeMultiplier * _lookSensitivity;
             }
 
             // limitar las rotaciones para acotar los valores a 360 grados
@@ -267,15 +296,25 @@ namespace StarterAssets
 
             // nota: el operador != de Vector2 usa aproximacion, evita errores de coma flotante y cuesta menos que magnitude
             // si hay entrada de movimiento, rotar al jugador cuando se mueve
-            if (_input.move != Vector2.zero)
+            if (_input.move != Vector2.zero && !_isAiming)
             {
                 _targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg +
-                                  _mainCamera.transform.eulerAngles.y;
-                float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity,
+                                _mainCamera.transform.eulerAngles.y;
+
+                /*float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity,
                     RotationSmoothTime);
 
-                // rotar para mirar hacia la direccion de entrada relativa a la camara
-                transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
+                transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);*/ //SUSTITUIDO POR LO DE ABAJO
+                
+                //Solo giramos el cuerpo hacia donde andamos si NO estamos apuntando 
+                //(Al apuntar, el giro lo controla AinRotarion)
+                if(!_isAiming)
+                {
+                    float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity,
+                    RotationSmoothTime);
+
+                    transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
+                }
             }
 
             Vector3 targetDirection = Quaternion.Euler(0.0f, _targetRotation, 0.0f) * Vector3.forward;
@@ -362,10 +401,38 @@ namespace StarterAssets
         }
 
 #if ENABLE_INPUT_SYSTEM
+
+        //Metodo para apuntar
+        public void OnAim(InputValue value)
+        {
+            _isAiming = value.isPressed; //Si se ha pulsado click derecho del ratón (apuntar), la variabe de apuntado se pone a true
+
+            //Si se apunta, cambiamos prioridad de camara de apuntado
+            if(_isAiming)
+            {
+                aimCamera.Priority = 15;
+            }
+            else
+            {
+                aimCamera.Priority = 5;
+            }
+
+            //Avisamos al animador de si estamos apuntando
+            if(_hasAnimator)
+            {
+                _animator.SetBool(_animIDAiming, _isAiming);
+            }
+        
+        }
+
         // accion Attack en el Input Actions del PlayerInput
         public void OnAttack(InputValue value)
         {
-            _isAttack = value.isPressed;
+            
+            if(value.isPressed)
+            {
+                _isAttack = true; //Si estamos pulsando click izquierdo, ponemos is_attack a true
+            }
         }
 
         // accion MouseMove en el Input Actions del PlayerInput
@@ -376,20 +443,40 @@ namespace StarterAssets
         }
 #endif
 
+        //Metodo para actualizar posicion del raton en el juego
         private void UpdateMousePosInWorld()
         {
-            Camera cam = _mainCamera != null ? _mainCamera.GetComponent<Camera>() : Camera.main;
+            Camera cam = Camera.main;
+
             if (cam == null) return;
 
-            Ray ray = cam.ScreenPointToRay(_mousePos);
+            //Obtener el centro de la pantalla
+            Vector2 screenCenter = new Vector2(Screen.width / 2f, Screen.height / 2f);
 
-            if (Physics.Raycast(ray, out _hitMouse, 100f, _clickableLayers))
+            // Lanzar un rayo desde la camara
+            Ray ray = cam.ScreenPointToRay(screenCenter); //Antes iba (aimScreenPosition)
+
+            // Si detectamos un objeto, guardamos el punto de impacto
+            if (Physics.Raycast(
+                ray,
+                out _hitMouse,
+                1000f,
+                _clickableLayers,
+                QueryTriggerInteraction.Ignore))
             {
-                _lookAtPos = new Vector3(_hitMouse.point.x, transform.position.y, _hitMouse.point.z);
-                _hasLookAtPos = true;
+                _lookAtPos = _hitMouse.point;
             }
+            else
+            {
+                // Si no detectamos nada, utilizamos un punto lejano del rayo
+                _lookAtPos = ray.GetPoint(100f);
+            }
+
+            _hasLookAtPos = true;
+
         }
 
+        //Metodo para disparar proyectiles
         private void Fire()
         {
             if (_rocketPrefab == null || _fireStartPos == null)
@@ -398,32 +485,57 @@ namespace StarterAssets
                 return;
             }
 
-            // si el cursor esta bloqueado en tercera persona, actualiza desde el centro de pantalla
-            if (Cursor.lockState == CursorLockMode.Locked)
+            if (!_hasLookAtPos)
             {
-                _mousePos = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
-                UpdateMousePosInWorld();
+                _isAttack = false;
+                return;
             }
 
-            // orienta al personaje al disparar en vez de pelearse con Move en cada frame
-            if (_hasLookAtPos)
+            // Calcular direccion hacia el objetivo (punto de apuntado)
+            Vector3 shotDirection = _lookAtPos - _fireStartPos.position;
+
+            if (shotDirection.sqrMagnitude < 0.001f)
             {
-                Vector3 bodyTarget = new Vector3(_lookAtPos.x, transform.position.y, _lookAtPos.z);
-                transform.LookAt(bodyTarget);
-                _targetRotation = transform.eulerAngles.y;
+                _isAttack = false;
+                return;
             }
 
-            GameObject newProjectile = Instantiate(_rocketPrefab, _fireStartPos.position, transform.rotation);
+            // Calcular rotacion del disparo
+            Quaternion shotRotation = Quaternion.LookRotation(shotDirection);
 
-            if (_hasLookAtPos)
-            {
-                // iguala Y para que el proyectil salga horizontal
-                Vector3 targetPos = new Vector3(_lookAtPos.x, _fireStartPos.position.y, _lookAtPos.z);
-                newProjectile.transform.LookAt(targetPos);
-            }
+            // Orientar al personaje hacia donde dispara
+            //transform.rotation = shotRotation;
 
-            // un disparo por pulsacion
+            // Crear proyectil con la misma orientacion
+            GameObject newProjectile = Instantiate(
+                _rocketPrefab,
+                _fireStartPos.position,
+                shotRotation
+            );
+
+            // Un disparo por pulsacion
             _isAttack = false;
+        }
+
+        //METODO PARA APUNTAR CUANDO VAYAMOS A DISPARAR
+        private void AimRotation()
+        {
+            if (!_hasLookAtPos) return;
+
+            Vector3 directionToTarget = _lookAtPos - transform.position;
+            directionToTarget.y = 0f; //El personaje solo gira horizontalmente
+
+            if (directionToTarget.sqrMagnitude > 0.001f)
+            {
+                //Quaternion targetRotation = Quaternion.LookRotation(directionToTarget);
+                Quaternion targetRotation = Quaternion.LookRotation(directionToTarget) * Quaternion.Euler(0f, _aimYawOffset, 0f); 
+
+                transform.rotation = Quaternion.Slerp(
+                    transform.rotation,
+                    targetRotation,
+                    Time.deltaTime * 10f
+                );
+            }
         }
 
         private static float ClampAngle(float lfAngle, float lfMin, float lfMax)

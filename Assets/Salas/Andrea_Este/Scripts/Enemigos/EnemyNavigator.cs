@@ -6,49 +6,49 @@ using StarterAssets;
 public class EnemyNavigator : MonoBehaviour
 {
     // VARIABLES ORIGINALES
-    private NavMeshAgent _navMeshAgent; // Referencia al componente que calcula rutas y esquiva obstaculos.
-    private ThirdPersonController _player; // Referencia al script del jugador para saber donde esta en cada momento.
+    private NavMeshAgent _navMeshAgent;
+    private ThirdPersonController _player;
 
     [Header("Configuracion del Proyectil")]
-    [SerializeField] private float _fireRate = 2.0f; // Tiempo entre disparos.
-    [SerializeField] private GameObject _rocketPrefab; // El Prefab del misil (pongo desde el editor el prefab de la bolita).
-    [SerializeField] private Transform _rocketSpawnPoint; // El punto (canon) desde donde nace el misil.
+    [SerializeField] private float _fireRate = 2.0f;
+    [SerializeField] private GameObject _rocketPrefab;
+    [SerializeField] private Transform _rocketSpawnPoint;
 
     [Header("Efectos Visuales")]
     [SerializeField] private GameObject _enemyExplosionVFX;
     [SerializeField] private ParticleSystem _thrustPS;
 
     [Header("Practica 2.3 - Animaciones y Distancias")]
-    // Guardo aqui la referencia al Animator de mi arana para cambiar sus estados
     private Animator _animator;
-    // Guardo una referencia a mi script de vida para saber cuando me queda poca salud y debo huir
     private EnemyHealth _enemyHealth;
-    // Defino la distancia a la que detecto al jugador para empezar a perseguirlo
     [SerializeField] private float _umbralDeteccion = 14f;
-    // Defino la distancia cercana a la que me detengo a interactuar/disparar al jugador
     [SerializeField] private float _umbralInteraccion = 5f;
-    // Punto seguro del mapa al que corro cuando activo mi estado de huida (walk_away)
     [SerializeField] private Transform _puntoNidoHuida;
 
-    // Banderas internas para controlar el estado de huida y si estoy en el aire
+    // CAMBIO: velocidades y giro
+    [Header("Movimiento")]
+    [SerializeField] private float _velocidadPersecucion = 3.5f; // Velocidad al perseguir al jugador
+    [SerializeField] private float _velocidadHuida = 7f;         // Velocidad al huir al nido
+    [SerializeField] private float _velocidadGiro = 10f;         // Lo rapido que se gira
+
     private bool _isMoving = false;
     private bool _isFleeing = false;
-    private bool _isInAir = false;
+    private bool _isInAir = false; // true mientras hace un salto (NavMeshLink)
 
     void Awake()
     {
         _navMeshAgent = GetComponent<NavMeshAgent>();
-        // Busco el Animator y el script de vida que tengo puestos en este mismo objeto
         _animator = GetComponent<Animator>();
         _enemyHealth = GetComponent<EnemyHealth>();
+
+        // CAMBIO: el giro lo controlo yo desde el codigo, no el NavMeshAgent
+        _navMeshAgent.updateRotation = false;
     }
 
     void Start()
     {
         _player = FindAnyObjectByType<ThirdPersonController>();
-
-        // Arranco mi rutina de disparo en segundo plano
-        StartCoroutine(FireRoutine()); 
+        StartCoroutine(FireRoutine());
     }
 
     void Update()
@@ -56,11 +56,8 @@ public class EnemyNavigator : MonoBehaviour
         if (!_player) return;
 
         // 1. GESTION DEL SALTO Y CAIDA (Estados: jump, in_air, land)
-        // Compruebo si estoy apoyado en el NavMesh y no estoy cruzando un enlace de salto
         bool tocandoSuelo = _navMeshAgent.isOnNavMesh && !_navMeshAgent.isOnOffMeshLink;
-        if (_animator != null) _animator.SetBool("isGrounded", tocandoSuelo);
 
-        // Si entro en un NavMeshLink (salto un tronco o desnivel), activo el trigger Jump
         if (_navMeshAgent.isOnOffMeshLink && !_isInAir)
         {
             _isInAir = true;
@@ -71,12 +68,22 @@ public class EnemyNavigator : MonoBehaviour
             _isInAir = false;
         }
 
+        // CAMBIO: "cayendo" = en el aire SIN haber empezado un salto
+        // Asi Any State -> in_air no interrumpe la animacion de jump
+        bool cayendo = !tocandoSuelo && !_isInAir;
+
+        if (_animator != null)
+        {
+            _animator.SetBool("isGrounded", tocandoSuelo);
+            _animator.SetBool("isFalling", cayendo);
+        }
+
         // 2. CRITERIO DE HUIDA (Estado: walk_away)
-        // Si mi vida baja del 35%, activo la huida y no salgo de ella hasta regenerarme al 75%
+        // CAMBIO: si mi vida baja del 33%, huyo; no salgo de la huida hasta regenerarme al 75%
         if (_enemyHealth != null)
         {
             float porcentajeVida = _enemyHealth.GetHealthPercentage();
-            if (porcentajeVida < 0.35f)
+            if (porcentajeVida < 0.33f)
             {
                 _isFleeing = true;
             }
@@ -86,7 +93,6 @@ public class EnemyNavigator : MonoBehaviour
             }
         }
 
-        // Si estoy huyendo, corro hacia mi nido, recupero vida poco a poco y bloqueo el resto de estados
         if (_isFleeing)
         {
             if (_animator != null)
@@ -97,14 +103,20 @@ public class EnemyNavigator : MonoBehaviour
             }
 
             _navMeshAgent.isStopped = false;
+            _navMeshAgent.speed = _velocidadHuida; // CAMBIO: huye corriendo
             if (_puntoNidoHuida != null) _navMeshAgent.SetDestination(_puntoNidoHuida.position);
-            
-            // Voy regenerando mi salud mientras huyo hasta dejar de cumplir el criterio
+
+            // CAMBIO: mira hacia donde corre (antes corria de espaldas)
+            if (_navMeshAgent.velocity.sqrMagnitude > 0.01f)
+            {
+                MirarHacia(transform.position + _navMeshAgent.velocity);
+            }
+
             if (_enemyHealth != null) _enemyHealth.RegenerateHealth(0.4f * Time.deltaTime);
 
             _isMoving = true;
             UpdateThrustPS();
-            return; // Salgo del Update para no poder salir de walk_away hasta curarme
+            return; // No puedo salir de walk_away hasta curarme
         }
         else if (_animator != null)
         {
@@ -112,16 +124,14 @@ public class EnemyNavigator : MonoBehaviour
         }
 
         // 3. COMPORTAMIENTO NORMAL (Estados: idle, walk_to_player, interact_player)
-        // Calculo la distancia real que me separa del jugador
         float distancia = Vector3.Distance(transform.position, _player.transform.position);
 
         if (distancia <= _umbralInteraccion)
         {
-            // Estoy muy cerca: me detengo, miro al jugador y activo interact_player
+            // Muy cerca: me paro, miro al jugador y ataco (interact_player)
             _navMeshAgent.isStopped = true;
-            transform.LookAt(new Vector3(_player.transform.position.x, transform.position.y, _player.transform.position.z));
-            transform.Rotate(0, 180, 0);
-            
+            MirarHacia(_player.transform.position); // CAMBIO
+
             if (_animator != null)
             {
                 _animator.SetBool("isInteracting", true);
@@ -130,11 +140,11 @@ public class EnemyNavigator : MonoBehaviour
         }
         else if (distancia <= _umbralDeteccion)
         {
-            // El jugador esta dentro de mi rango: lo persigo y activo walk_to_player
+            // En rango: lo persigo (walk_to_player)
             _navMeshAgent.isStopped = false;
+            _navMeshAgent.speed = _velocidadPersecucion; // CAMBIO
             _navMeshAgent.SetDestination(_player.transform.position);
-            transform.LookAt(new Vector3(_player.transform.position.x, transform.position.y, _player.transform.position.z));
-            transform.Rotate(0, 180, 0);
+            MirarHacia(_player.transform.position); // CAMBIO
 
             if (_animator != null)
             {
@@ -144,7 +154,7 @@ public class EnemyNavigator : MonoBehaviour
         }
         else
         {
-            // El jugador esta lejos: me quedo quieto en mi estado inicial idle
+            // Lejos: idle
             _navMeshAgent.isStopped = true;
 
             if (_animator != null)
@@ -156,6 +166,19 @@ public class EnemyNavigator : MonoBehaviour
 
         _isMoving = _navMeshAgent.velocity.sqrMagnitude > 0.01f;
         UpdateThrustPS();
+    }
+
+    // CAMBIO: gira la arana suavemente hacia un punto.
+    // El modelo de la arana mira hacia atras (por eso antes habia un Rotate de 180),
+    // asi que usamos la direccion invertida.
+    private void MirarHacia(Vector3 objetivo)
+    {
+        Vector3 direccion = objetivo - transform.position;
+        direccion.y = 0f;
+        if (direccion.sqrMagnitude < 0.001f) return;
+
+        Quaternion rotacionObjetivo = Quaternion.LookRotation(-direccion);
+        transform.rotation = Quaternion.Slerp(transform.rotation, rotacionObjetivo, _velocidadGiro * Time.deltaTime);
     }
 
     private void UpdateThrustPS()
@@ -179,20 +202,17 @@ public class EnemyNavigator : MonoBehaviour
 
     IEnumerator FireRoutine()
     {
-        while(_player)
+        while (_player)
         {
             yield return new WaitForSeconds(_fireRate);
-            
+
             float distancia = Vector3.Distance(transform.position, _player.transform.position);
-            // Solo dispara si esta en rango de deteccion y no esta huyendo
             if (!_isFleeing && distancia <= _umbralDeteccion && _rocketPrefab != null && _rocketSpawnPoint != null)
             {
                 GameObject proyectilObj = Instantiate(_rocketPrefab, _rocketSpawnPoint.position, Quaternion.identity);
-                // Apunta directo al centro del cuerpo del jugador (1 metro por encima de sus pies)
                 Vector3 objetivoPecho = _player.transform.position + Vector3.up * 1.0f;
                 proyectilObj.transform.LookAt(objetivoPecho);
             }
         }
     }
-
 }
