@@ -86,6 +86,7 @@ namespace StarterAssets
         private bool _hasLookAtPos;                          // evita apuntar a (0,0,0) antes del primer raycast
         private bool _isAttack;                              // disparo pendiente
         private bool _isAiming;                              // Variable para saber si esta apuntando (pulsando botón derecho del ratón)
+        public bool IsAiming => _isAiming;                   // El NPC lo consulta para saber si le estamos apuntando
 
         public float _timeBetweenFire;                       //Tiempo entre disparos (cadencia de fuego)
         private float _timeLastFire;                         //Instante en el que se disparo la ultima bala (privado porque el jugador no debe de poder modificarlo)
