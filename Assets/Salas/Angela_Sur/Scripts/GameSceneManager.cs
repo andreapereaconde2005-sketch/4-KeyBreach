@@ -3,10 +3,6 @@ using UnityEngine;
 public class GameSceneManager : MonoBehaviour
 {
     public static GameSceneManager Instance;
-
-    public int score;
-    public int save_score = 0;
-    public int robotsEliminated = 0;
     public bool hasRedKey = false;
 
     void Awake()
@@ -14,8 +10,6 @@ public class GameSceneManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            score = 0;
-            robotsEliminated = 0;
             hasRedKey = false;
             DontDestroyOnLoad(gameObject);
         }
@@ -23,11 +17,6 @@ public class GameSceneManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-    }
-
-    public void AddRobotKill(int amount = 1)
-    {
-        robotsEliminated += amount;
     }
 
     public void CollectRedKey()
@@ -43,9 +32,6 @@ public class GameSceneManager : MonoBehaviour
 
     public void ResetAllStats()
     {
-        score = 0;
-        save_score = 0;
-        robotsEliminated = 0;
         hasRedKey = false;
     }
 }

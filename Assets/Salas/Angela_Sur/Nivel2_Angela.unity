@@ -1240,9 +1240,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f1f94ab0853bfb4bb0caba37c1fbbbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameSceneManager
-  score: 0
-  save_score: 0
-  robotsEliminated: 0
   hasRedKey: 0
 --- !u!1001 &179450183
 PrefabInstance:
