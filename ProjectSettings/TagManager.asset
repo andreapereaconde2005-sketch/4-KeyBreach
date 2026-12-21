@@ -5,7 +5,10 @@ TagManager:
   serializedVersion: 3
   tags:
   - CinemachineTarget
+  - Wall
+  - Ground
   - Enemy
+  - Bullet
   layers:
   - Default
   - TransparentFX
