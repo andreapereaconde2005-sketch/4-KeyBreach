@@ -8715,7 +8715,7 @@ PrefabInstance:
     - target: {fileID: 5894669332649840343, guid: 8732300ca39dc82409fe299f86c8253f, type: 3}
       propertyPath: _puntoNidoHuida
       value: 
-      objectReference: {fileID: 1363281205}
+      objectReference: {fileID: 719366437}
     - target: {fileID: 6278249899174346396, guid: 8732300ca39dc82409fe299f86c8253f, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -14022,7 +14022,7 @@ Transform:
   m_GameObject: {fileID: 719366436}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.63, y: 7.01, z: 89.31}
+  m_LocalPosition: {x: -6.28, y: 4.827, z: 82.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -41207,10 +41207,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 122998570}
     m_Modifications:
-    - target: {fileID: 4528781201156825177, guid: 8732300ca39dc82409fe299f86c8253f, type: 3}
-      propertyPath: m_IsTrigger
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5774417846132813061, guid: 8732300ca39dc82409fe299f86c8253f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.69
@@ -41255,10 +41251,6 @@ PrefabInstance:
       propertyPath: _puntoNidoHuida
       value: 
       objectReference: {fileID: 719366437}
-    - target: {fileID: 5894669332649840343, guid: 8732300ca39dc82409fe299f86c8253f, type: 3}
-      propertyPath: _umbralInteraccion
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 6278249899174346396, guid: 8732300ca39dc82409fe299f86c8253f, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -41266,14 +41258,6 @@ PrefabInstance:
     - target: {fileID: 6278249899174346396, guid: 8732300ca39dc82409fe299f86c8253f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6891119990379613451, guid: 8732300ca39dc82409fe299f86c8253f, type: 3}
-      propertyPath: m_Speed
-      value: 0.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 6891119990379613451, guid: 8732300ca39dc82409fe299f86c8253f, type: 3}
-      propertyPath: m_StoppingDistance
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8910609300526400045, guid: 8732300ca39dc82409fe299f86c8253f, type: 3}
       propertyPath: m_Name

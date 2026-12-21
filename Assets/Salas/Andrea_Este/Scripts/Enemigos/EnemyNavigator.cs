@@ -83,7 +83,7 @@ public class EnemyNavigator : MonoBehaviour
         if (_enemyHealth != null)
         {
             float porcentajeVida = _enemyHealth.GetHealthPercentage();
-            if (porcentajeVida < 0.33f)
+            if (porcentajeVida < 0.40f) //con dos disparos ya entro en huida (con 33% no funciona)
             {
                 _isFleeing = true;
             }

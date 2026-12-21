@@ -6218,7 +6218,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -6244,8 +6244,11 @@ MonoBehaviour:
   _enemyExplosionVFX: {fileID: 6181286292579897165, guid: f56e4755f1c49764fa630cd857cd40e7, type: 3}
   _thrustPS: {fileID: 4752924569981229992}
   _umbralDeteccion: 8.5
-  _umbralInteraccion: 0.8
+  _umbralInteraccion: 3
   _puntoNidoHuida: {fileID: 0}
+  _velocidadPersecucion: 1.75
+  _velocidadHuida: 7
+  _velocidadGiro: 10
 --- !u!114 &3306660467511478881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6272,11 +6275,11 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.6
-  m_Speed: 1
+  m_Speed: 0.75
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
-  m_StoppingDistance: 0
+  m_StoppingDistance: 1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
