@@ -15711,7 +15711,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
   m_SerializedVersion: 0
-  m_AgentTypeID: 0
+  m_AgentTypeID: -1372625422
   m_CollectObjects: 0
   m_Size: {x: 10, y: 10, z: 10}
   m_Center: {x: 0, y: 2, z: 0}
@@ -41258,6 +41258,10 @@ PrefabInstance:
     - target: {fileID: 6278249899174346396, guid: 8732300ca39dc82409fe299f86c8253f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6891119990379613451, guid: 8732300ca39dc82409fe299f86c8253f, type: 3}
+      propertyPath: m_AgentTypeID
+      value: -1372625422
       objectReference: {fileID: 0}
     - target: {fileID: 8910609300526400045, guid: 8732300ca39dc82409fe299f86c8253f, type: 3}
       propertyPath: m_Name
