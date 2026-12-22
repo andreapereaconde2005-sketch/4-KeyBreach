@@ -14,6 +14,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Salas/Clara_Norte/Nivel1_Clara 1.unity
     guid: 64605a0c362316247ba5323dc49b6d06
+  - enabled: 1
+    path: Assets/Salas/Angela_Sur/Nivel2_Angela.unity
+    guid: 5554c951646f4504b8c4bc6297ba52e7
+  - enabled: 1
+    path: Assets/Salas/Clara_Norte/Nivel1_Clara 2.unity
+    guid: 486f9c5b5856ea24f807b799323917d1
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 9e7be553448fa2546aea5752021cbcf7, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
