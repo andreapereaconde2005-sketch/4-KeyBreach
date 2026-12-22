@@ -5,17 +5,19 @@ TagManager:
   serializedVersion: 3
   tags:
   - CinemachineTarget
-  - venenosa
+  - Wall
+  - Ground
   - Enemy
+  - Bullet
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Suelo
+  - Player
   - Water
   - UI
-  - Atrezzo
-  - Player
+  - suelo
+  - 
   - 
   - 
   - 
