@@ -153,6 +153,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f49081285b8f554b98232d205120eb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveObjectHealth
-  _health: 100
+  _health: 3
   _dropPrefab: {fileID: 8829528386941242814, guid: adc4522aad7dc5a428c479d73f3b201c, type: 3}
   _dropOffset: {x: 0, y: 1, z: 0}
