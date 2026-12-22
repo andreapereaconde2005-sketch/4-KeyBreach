@@ -568,7 +568,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5711271199550544756}
   - component: {fileID: 5168680593816011469}
-  - component: {fileID: 2654083052109461292}
+  - component: {fileID: 4525448355938950192}
   m_Layer: 0
   m_Name: EnemyBar
   m_TagString: Untagged
@@ -648,7 +648,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &2654083052109461292
+--- !u!114 &4525448355938950192
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -657,10 +657,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2005436827770178675}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8de91276fa2197d48a9d5743f54f8250, type: 3}
+  m_Script: {fileID: 11500000, guid: 4d1de3fefc0aee14bbd6141a8225a9fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BarController
-  _maxValue: 100
+  _maxValue: 0
 --- !u!1 &2009473149498506431
 GameObject:
   m_ObjectHideFlags: 0
@@ -1989,7 +1989,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5549144831527364976}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5454b05d16f62664d938b5c29f44f461, type: 3}
+  m_Script: {fileID: 11500000, guid: 8f905f534c3c9754cb54aca6a0499718, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 100

@@ -1,7 +1,6 @@
-
 using UnityEngine;
 
-public class EnemyHealth : MonoBehaviour
+public class EnemyHealthAngela : MonoBehaviour
 {
     [SerializeField] int maxHealth = 100;
 
@@ -30,16 +29,6 @@ public class EnemyHealth : MonoBehaviour
     }
     public void Die()
     {
-        /*if (EnemyCounterManager.Instance != null)
-        {
-            EnemyCounterManager.Instance.AddEnemyKilled();
-        }
-
-        if (GameSceneManager.Instance != null)
-        {
-            GameSceneManager.Instance.AddRobotKill(1);
-        }*/
-
         Destroy(gameObject);
     }
 }

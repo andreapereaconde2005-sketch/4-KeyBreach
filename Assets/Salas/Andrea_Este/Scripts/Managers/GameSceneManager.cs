@@ -1,30 +1,54 @@
 using UnityEngine;
 
+// GESTOR GLOBAL DEL JUEGO (versión común de Andrea y Angela)
+// Patrón Singleton: solo existe UNA instancia durante toda la partida y no se destruye
+// al cambiar de escena, así que aquí guardamos lo que Unity debe recordar entre niveles.
 public class GameSceneManager : MonoBehaviour
 {
-    //estamos añadiendo a la clase un objeto de SU propio tipo, esto en ingeniería de software
-    //se llama hacer un PATRÓN SINGLETON --> nos aseguramos de que jamás se cree más una instancia 
-    //de esta clase pues solo quiero tener UNA. Meteré en esta clase pues todas las cosas que quiero 
-    //Unity recuerde al pasar de escenas
+    // Referencia a la única instancia de esta clase (Singleton)
     public static GameSceneManager Instance;
 
-    public int points;
+    // ---- Datos que se conservan entre escenas ----
+    public int points;                  // (Andrea) Puntos acumulados por el jugador
+    public bool hasRedKey = false;      // (Angela) Indica si el jugador ya tiene la llave roja
 
-    //aquí start no nos hace falta, haremos uso de otro callback llamado Awake. Este método es parecido
-    // a Start, solo se ejecuta una vez, se llama antes incluso que a Start 
+    // Awake se ejecuta una sola vez, antes incluso que Start
     void Awake()
     {
-        //PATRON SINGLETON
-        if(Instance == null)//solo estará vació la primera vez
+        // PATRÓN SINGLETON
+        if (Instance == null) // Solo estará vacío la primera vez
         {
-            Instance = this; //lo referenciamos con el atributo que hemos creado, primer objeto que Unity ve
-            points = 0;  //inicializamos points como haríamos en el Start
-            DontDestroyOnLoad(gameObject); //cuando pases por aquí marca ese objeto como NO DESTRUIR
+            Instance = this;                // Esta es la instancia que se queda
+            points = 0;                     // (Andrea) Inicializamos los puntos
+            hasRedKey = false;              // (Angela) Al empezar no se tiene la llave roja
+            DontDestroyOnLoad(gameObject);  // No destruir este objeto al cambiar de escena
         }
         else
         {
-            //si ya hemos creado la referencia entonces sí destruimos
+            // Si ya existe una instancia (venimos de otra escena), destruimos esta copia
             Destroy(gameObject);
         }
+    }
+
+    // ---- Llave roja (Angela) ----
+
+    // Se llama al recoger la llave roja
+    public void CollectRedKey()
+    {
+        hasRedKey = true;
+        Debug.Log("Llave roja guardada en GameSceneManager.");
+    }
+
+    // Quita la llave roja (por ejemplo, al reiniciar el nivel)
+    public void ResetRedKey()
+    {
+        hasRedKey = false;
+    }
+
+    // Reinicia los datos de progreso de Angela.
+    // Solo reinicia la llave roja, como en su versión original; no toca los puntos.
+    public void ResetAllStats()
+    {
+        hasRedKey = false;
     }
 }

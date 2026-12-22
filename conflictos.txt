@@ -1,0 +1,8 @@
+AA "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset"
+AA Assets/URPDefaultResources.meta
+AA Assets/URPDefaultResources/DefaultRenderPipeline.asset
+AA Assets/URPDefaultResources/DefaultRenderPipeline.asset.meta
+UU ProjectSettings/EditorBuildSettings.asset
+UU ProjectSettings/GraphicsSettings.asset
+UU ProjectSettings/NavMeshAreas.asset
+UU ProjectSettings/TagManager.asset

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-public class RocketMover : MonoBehaviour 
-{ 
+public class RocketMoverA : MonoBehaviour
+{
     // Guardo la referencia al Rigidbody para mover el proyectil usando fisicas
     private Rigidbody _rigidbody; 
     

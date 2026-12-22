@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlantaVenenosa : MonoBehaviour
 {
     // Puntos extra que debe ganar el jugador DENTRO del bosque para resistir esta planta
-    public int puntosNecesarios = 15;
+    public int puntosNecesarios = 5;
     public ControladorNivelBosque gestorNivel;
 
     void OnTriggerEnter(Collider other)
