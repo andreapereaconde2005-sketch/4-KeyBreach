@@ -6,7 +6,7 @@ public class RocketEnemy : MonoBehaviour
 
     [SerializeField] float _speed = 20f;
     [SerializeField] float _lifeTime = 5f;
-    [SerializeField] float _damage = 1f;
+    [SerializeField] int _damage = 1;
 
     void Awake()
     {

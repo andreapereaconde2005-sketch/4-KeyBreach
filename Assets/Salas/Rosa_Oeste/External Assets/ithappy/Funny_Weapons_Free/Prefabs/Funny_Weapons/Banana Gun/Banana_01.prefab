@@ -89,7 +89,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RocketMover
   _speed: 10
   isPlayerProjectile: 1
-  _damage: 50
+  _damage: 1
 --- !u!54 &9192438583572817783
 Rigidbody:
   m_ObjectHideFlags: 0

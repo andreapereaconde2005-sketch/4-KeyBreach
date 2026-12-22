@@ -185,6 +185,24 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 348354781}
   m_SourcePrefab: {fileID: 100100000, guid: 750453e3dc5701f4c91289ed2fc5df48, type: 3}
+--- !u!1 &26436325 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5549144831527364976, guid: 6f8bdf3762107a34d96ce8ad1dbfca00, type: 3}
+  m_PrefabInstance: {fileID: 1140269638074495936}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &26436332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26436325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f905f534c3c9754cb54aca6a0499718, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthAngela
+  maxHealth: 100
 --- !u!1001 &74432864
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1237,9 +1255,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 160321562}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f4f5004a1d084640b82a4f5ddda04ae, type: 3}
+  m_Script: {fileID: 11500000, guid: 1893268e7a58147419b9bb431e49c799, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameSceneManager
+  points: 0
   hasRedKey: 0
 --- !u!1001 &179450183
 PrefabInstance:
@@ -3024,6 +3043,24 @@ ReflectionProbe:
   m_UseOcclusionCulling: 1
   m_Importance: 1
   m_CustomBakedTexture: {fileID: 0}
+--- !u!1 &544284099 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2005436827770178675, guid: 6f8bdf3762107a34d96ce8ad1dbfca00, type: 3}
+  m_PrefabInstance: {fileID: 1140269638074495936}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &544284103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 544284099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d1de3fefc0aee14bbd6141a8225a9fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BarController
+  _maxValue: 100
 --- !u!4 &569769789 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3249381419937384238, guid: ccc7b9bbfee24b1428e135505aa54153, type: 3}
@@ -3120,6 +3157,10 @@ PrefabInstance:
       propertyPath: normalCamera
       value: 
       objectReference: {fileID: 1977434214}
+    - target: {fileID: 5728425018315257271, guid: ae965dbaf7128fb43b82a9bdc6b76d8b, type: 3}
+      propertyPath: _rocketPrefab
+      value: 
+      objectReference: {fileID: 1058961357238092033, guid: 55d44fb58c92a11458274419efefbb0e, type: 3}
     - target: {fileID: 7726502502942495700, guid: ae965dbaf7128fb43b82a9bdc6b76d8b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.1
@@ -4299,9 +4340,9 @@ RectTransform:
   - {fileID: 86690201}
   m_Father: {fileID: 326259287}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -427.2, y: -204.3}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 184, y: 134.7}
   m_SizeDelta: {x: 307.8, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &961183927
@@ -9853,7 +9894,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2129009618}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab60968458fc88a4199d584f99d43781, type: 3}
+  m_Script: {fileID: 11500000, guid: ad7d108ea3cc470499858c46f0c10ae1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   _livesBar:
@@ -10049,6 +10090,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4525448355938950192, guid: 6f8bdf3762107a34d96ce8ad1dbfca00, type: 3}
+      propertyPath: _maxValue
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 5549144831527364976, guid: 6f8bdf3762107a34d96ce8ad1dbfca00, type: 3}
       propertyPath: m_Name
       value: Ojillos
@@ -10097,10 +10142,17 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5549144831527364976, guid: 6f8bdf3762107a34d96ce8ad1dbfca00, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 26436332}
+    - targetCorrespondingSourceObject: {fileID: 2005436827770178675, guid: 6f8bdf3762107a34d96ce8ad1dbfca00, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 544284103}
   m_SourcePrefab: {fileID: 100100000, guid: 6f8bdf3762107a34d96ce8ad1dbfca00, type: 3}
 --- !u!1 &2114283753834967212
 GameObject:

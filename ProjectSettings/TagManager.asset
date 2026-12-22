@@ -9,6 +9,8 @@ TagManager:
   - Ground
   - Enemy
   - Bullet
+  - Suelo
+  - venenosa
   layers:
   - Default
   - TransparentFX
@@ -17,7 +19,7 @@ TagManager:
   - Water
   - UI
   - suelo
-  - 
+  - Vegetacion
   - 
   - 
   - 
